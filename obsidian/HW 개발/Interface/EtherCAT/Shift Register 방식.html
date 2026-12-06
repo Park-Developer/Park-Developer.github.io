@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shift Register 방식</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            padding: 24px 32px;
+            box-sizing: border-box;
+        }
+        pre {
+            background: #f4f4f4;
+            padding: 10px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        a {
+            color: #007bff;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        blockquote {
+            border-left: 4px solid #ccc;
+            margin: 0;
+            padding-left: 16px;
+            color: #666;
+        }
+        dd {
+            margin-left: 0;
+        }
+    </style>
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js">
+    </script>
+</head>
+<body>
+    <h3><em>Overview</em></h3>
+<hr />
+<dl>
+<dd>네트워크에서 데이터 프레임이 각 장치를 순차적으로 통과하면서 필요한 데이터를 읽거나 수정하는 구조를 묘사하는 개념이다.
+=&gt; 데이터가 네트워크를 따라 시프트 레지스터처럼 이동하며, 각 장치가 데이터 프레임을 실시간으로 처리하거나 수정한다. Train 방식이라고도 한다.
+<img alt="373" src="Pasted%20image%2020261206112115.png" /></dd>
+</dl>
+<h3><em>Features</em></h3>
+<hr />
+<ul>
+<li>
+<p><strong>순차적 데이터 전달</strong></p>
+<ul>
+<li>시프트 레지스터 방식에서 데이터 프레임은 네트워크의 각 노드를 순차적으로 통과하며, 각 노드는 도착한 프레임에서 필요한 데이터를 읽거나 수정한다.</li>
+<li>데이터는 마치 시프트 레지스터에서 비트가 이동하듯이 네트워크를 따라 이동한다.</li>
+</ul>
+</li>
+<li>
+<p><strong>데이터 처리 방식</strong></p>
+<ul>
+<li>데이터 프레임은 마스터 장치에서 생성되어 네트워크를 통해 모든 슬레이브 장치를 통과한다.</li>
+<li>각 슬레이브는 프레임이 도착할 때 자신의 데이터 영역을 실시간으로 처리하고, 수정된 프레임을 다음 슬레이브로 전달한다.</li>
+<li>마지막 슬레이브를 통과한 프레임은 마스터로 반환되어, 전체 네트워의 최신 데이터가 포함된다.</li>
+</ul>
+</li>
+<li>
+<p><strong>데이터 통합 및 최적화</strong></p>
+<ul>
+<li>단일 프레임으로 전체 네트워크의 데이터를 통합하고 처리할 수 있으로, 네트워크 대역폭을 효율적으로 활용한다.</li>
+</ul>
+</li>
+</ul>
+<h3><em>작동 원리</em></h3>
+<hr />
+<ul>
+<li>
+<p>마스터에서 프레임 전송
+    : 마스터는 데이터 프레임을 생성하여 네트워크에 전송한다. 이 프레임은 모든 슬레이브에 대한 명령이나 데이터를 포함한다.</p>
+</li>
+<li>
+<p>슬레이브의 데이터 접근</p>
+<ul>
+<li>각 슬레이브는 도착한 프레임에서 자신의 데이터 필드를 읽거나 수정한다.</li>
+</ul>
+</li>
+<li>
+<p>마스터로 프레임 반환</p>
+<ul>
+<li>프레임이 모든 슬레이브를 통과한 후 마스터로 돌아온다.</li>
+<li>마스터는 반환된 프레임을 통해 모든 슬레이브의 최신 데이터를 수집하고 분석한다.</li>
+</ul>
+</li>
+</ul>
+<h3><em>On the Fly 방식관의 관계</em></h3>
+<hr />
+<dl>
+<dd>시프트 레지스터 방식은 데이터 전송 구조를 의미하며, On-the-Fly 방식은 각 슬레이브가 데이터를 처리하는 방법을 나타낸다.
+=&gt; 이 두 가지 개념은 서로 보완적이다.</dd>
+</dl>
+<ul>
+<li>시프트 레지스터 방식에서는 데이터 프레임이 네트워크를 순차적으로 통과한다.</li>
+<li>On-the-Fly 방식에서는 각 슬레이브는 프레임을 실시간으로 처리한다,</li>
+</ul>
+<h3><em>시프트 레지스터 장점</em></h3>
+<hr />
+<ul>
+<li>
+<p><strong>낮은 지연 시간</strong></p>
+<ul>
+<li>데이터가 각 슬레이브를 통과하면서 실시간으로 처리되므로 지연 시간이 최소화됩니다.</li>
+<li>데이터 복사나 중간 저장 없이 프레임 내에서 직접 처리가 이루어집니다.</li>
+</ul>
+</li>
+<li>
+<p><strong>효율적인 데이터 통합</strong></p>
+<ul>
+<li>단일 프레임을 통해 네트워크 전체의 데이터를 처리하고 통합할 수 있어 대역폭 사용이 효율적입니다.</li>
+<li>마스터는 반환된 프레임을 통해 모든 슬레이브의 데이터를 한 번에 확인할 수 있습니다.</li>
+</ul>
+</li>
+<li>
+<p><strong>실시간 데이터 처리</strong></p>
+<ul>
+<li>각 슬레이브가 프레임을 통과하는 순간 데이터를 처리하므로, 전체 네트워크에서 실시간 데이터 갱신이 가능합니다.</li>
+</ul>
+</li>
+</ul>
+<h3><em>한계와 고려 사항</em></h3>
+<hr />
+<ul>
+<li>
+<p><strong>네트워크 장애에 대한 민감성</strong></p>
+<ul>
+<li>데이터 프레임이 각 슬레이브를 순차적으로 통과하기 때문에, 중간 장치의 장애가 전체 통신에 영향을 미칠 수 있습니다.</li>
+<li>네트워크의 안정성을 위해 이중화된 토폴로지나 장애 대응 메커니즘이 필요합니다.</li>
+</ul>
+</li>
+<li>
+<p><strong>고정된 데이터 흐름</strong></p>
+<ul>
+<li>순차적인 데이터 전달 구조로 인해 네트워크 구성 변경 시 데이터 경로를 재설정해야 할 수 있습니다.</li>
+<li>시스템 확장이나 변경 시 유연성이 제한될 수 있습니다.</li>
+</ul>
+</li>
+</ul>
+<h3><em>Reference</em></h3>
+<hr />
+<p>https://aprofl.pages.dev/ethercat/%EB%8F%99%EC%9E%91-%EC%9B%90%EB%A6%AC/shift-register/</p>
+</body>
+</html>

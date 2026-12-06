@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>undefined 이슈2</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            padding: 24px 32px;
+            box-sizing: border-box;
+        }
+        pre {
+            background: #f4f4f4;
+            padding: 10px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        a {
+            color: #007bff;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        blockquote {
+            border-left: 4px solid #ccc;
+            margin: 0;
+            padding-left: 16px;
+            color: #666;
+        }
+        dd {
+            margin-left: 0;
+        }
+    </style>
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js">
+    </script>
+</head>
+<body>
+    <h3><em>Overview</em></h3>
+<hr />
+<dl>
+<dd>기존에 돌렸었던 시뮬레이션에서 undefined 에러가 발생하는 경우(라이브러리 설정도 되어있음)
+<img alt="" src="Pasted%20image%2020261011213728.png" /></dd>
+</dl>
+<p><img alt="" src="Pasted%20image%2020261011213745.png" /></p>
+<h3><em>Solution</em></h3>
+<hr />
+<dl>
+<dd>Design Cache에서 'Cleanup Cache' 실행 후 라이브러리 삭제 후 재등록
+<img alt="" src="Pasted%20image%2020261011213912.png" /></dd>
+</dl>
+<p><img alt="" src="Pasted%20image%2020261011214000.png" /></p>
+<h3><em>TI Guide</em></h3>
+<hr />
+<p><code>Design Cache(디자인 캐시)</code>를 지우고 라이브러리를 재등록하여 에러가 완전히 해결된 이유는 <strong>PSpice(OrCAD Capture) 특유의 '부품 정보 임시 저장(Caching)' 메커니즘</strong> 때문입니다. 구체적인 이유와 근거는 다음과 같습니다.</p>
+<p><strong>Q))</strong> PSpice gives error: Subcircuit THS4521 used by X_U10 is undefined</p>
+<p><strong>A))</strong> Attached is my project. You can use it for your project. You should be able to copy paste your schematic into the attached project.</p>
+<p><a href="http://e2e.ti.com/cfs-file.ashx/__key/communityserver-discussions-components-files/234/1050.THS4521_2D00_PSpiceFiles.zip">1050.THS4521-PSpiceFiles.zip</a></p>
+<p>To debug your own project/schematic:</p>
+<ol>
+<li>
+<p>Delete any your symbol of THS4521 from your schematic</p>
+</li>
+<li>
+<p>Delete all .olb files (all three of them as I saw on your screen captured)</p>
+</li>
+<li>
+<p>Delete all your model files, all five of them</p>
+</li>
+<li>
+<p>Right click on left panel on "Design Cache" and "Library" and click on clear cache or someting similar</p>
+</li>
+<li>
+<p>Add the THS4521_pspice_model.olb (preferably from my attachment)</p>
+</li>
+<li>
+<p>Add part/symbol into your schematic: THS4521_model (and not THS4521)</p>
+</li>
+<li>
+<p>Include THS4521_Pspice_model.txt into your profile -&gt; add to Design (there are three options add to Global, add to Design, add to Profile), I usually</p>
+</li>
+</ol>
+<p>use add to Design.</p>
+<ol>
+<li>
+<p>If after doing step #7, it still does not work. Close your cadence and try to start cadence by right click mouse and Run Cadence 16.6 as Administrator (Run as Admin)</p>
+</li>
+<li>
+<p>Repeat step 7.</p>
+</li>
+<li>
+<p>If it still does not work, I am not sure what to do unless you can attached your project, then I can figure it out; otherwise, I would recommend to use my project that</p>
+</li>
+</ol>
+<p>I attached to this reply and use it for your template etc...</p>
+<p>https://e2e.ti.com/support/tools/simulation-hardware-system-design-tools-group/sim-hw-system-design/f/simulation-hardware-system-design-tools-forum/268784/pspice-gives-error-subcircuit-ths4521-used-by-x_u10-is-undefined</p>
+<h3><em>Reference</em></h3>
+<hr />
+<p>https://e2e.ti.com/support/tools/simulation-hardware-system-design-tools-group/sim-hw-system-design/f/simulation-hardware-system-design-tools-forum/268784/pspice-gives-error-subcircuit-ths4521-used-by-x_u10-is-undefined</p>
+</body>
+</html>

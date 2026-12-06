@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>비반전형 영전압 검출기 레벨 변환</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            padding: 24px 32px;
+            box-sizing: border-box;
+        }
+        pre {
+            background: #f4f4f4;
+            padding: 10px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        a {
+            color: #007bff;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        blockquote {
+            border-left: 4px solid #ccc;
+            margin: 0;
+            padding-left: 16px;
+            color: #666;
+        }
+        dd {
+            margin-left: 0;
+        }
+    </style>
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js">
+    </script>
+</head>
+<body>
+    <h3><em>Overview</em></h3>
+<hr />
+<dl>
+<dd>영전압 검출기의 출력 전압에서 양(+)의 부분은 전압 레벨을 작게 낮추어야 하고, 음(-)의 부분은 제거하는 방법으로 파형을 수정해야 한다.</dd>
+</dl>
+<p>=&gt; 신호의 디지털 레벨 변환 방법에는 2가지가 있다.</p>
+<h3><em>(1) 일반 다이오드 1개 + 저항 2개 사용하는 방법</em></h3>
+<hr />
+<dl>
+<dd>영전압 검출기의 출력이 음의 전압일 경우 다이오드에 역방향 전압이 인가되어 회로가 off되고, 양인 경우 전압 분배로 만들어진다.</dd>
+</dl>
+<p><img alt="" src="Pasted%20image%2020261018235348.png" /></p>
+<p><img alt="" src="Pasted%20image%2020261018235401.png" /></p>
+<h3><em>(2) 제너 다이오드 1개와 저항 1개를 이용</em></h3>
+<hr />
+<dl>
+<dd>영전압 검출기의 출력 전압이 양인 경우, 제너 다이오드에 의해 클리핑되어 Zener Voltage가 나타난다.</dd>
+</dl>
+<p>영전압 검출기의 출렬 전압이 음인 경우, 제너 다이오드가 도통되어 출력 전압은 -0.7V가 된다.
+<img alt="" src="Pasted%20image%2020261018235221.png" /></p>
+<p><img alt="" src="Pasted%20image%2020261018235239.png" /></p>
+</body>
+</html>

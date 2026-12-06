@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Push-Pull 회로</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            padding: 24px 32px;
+            box-sizing: border-box;
+        }
+        pre {
+            background: #f4f4f4;
+            padding: 10px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        a {
+            color: #007bff;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        blockquote {
+            border-left: 4px solid #ccc;
+            margin: 0;
+            padding-left: 16px;
+            color: #666;
+        }
+        dd {
+            margin-left: 0;
+        }
+    </style>
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js">
+    </script>
+</head>
+<body>
+    <h3><em>Overview</em></h3>
+<hr />
+<dl>
+<dd>출력단자와 양(+)전원 사이에 해당하는 위쪽에는 npn형 트랜지스터가 달려있고, 출력단자와 음(-)전원 사이에 해당해는 아래쪽에는 pnp형의 트랜지스터가 있다.
+.
+<img alt="284" src="Pasted%20image%2020261012001740.png" /></dd>
+</dl>
+<ul>
+<li>양(+) 전압이 출력되는 동작에서는 이 회로가 안에서 밖으로 출력 출력 전류를 밀어내어(push) 소스 전류(Source Current)가 되고, 음(-) 전압이 출력될 때는 이 회로가 밖에서 안으로 출력 전류를 잡아당겨서(Pull) 싱크 전류(Sink Current)가 된다.</li>
+</ul>
+<p><img alt="" src="Pasted%20image%2020261012001843.png" /></p>
+<ul>
+<li>
+<p>이처럼 출력단 위쪽과 아래쪽의 트랜지스터가 대칭적인 특성으로 동작하는 것을 미러링(mirroring) 동작이라고 한다.</p>
+</li>
+<li>
+<p>위 아래 트랜지스터가 모두 off되어 출력 전압이 0이 되거나 출력 단자가 플로팅 상태로 되기 한다.</p>
+</li>
+</ul>
+<h3><em>Reference</em></h3>
+<hr />
+<ul>
+<li>https://etst.tistory.com/454</li>
+</ul>
+</body>
+</html>
