@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magnetics</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            padding: 24px 32px;
+            box-sizing: border-box;
+        }
+        pre {
+            background: #f4f4f4;
+            padding: 10px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        a {
+            color: #007bff;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        blockquote {
+            border-left: 4px solid #ccc;
+            margin: 0;
+            padding-left: 16px;
+            color: #666;
+        }
+        dd {
+            margin-left: 0;
+        }
+    </style>
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js">
+    </script>
+</head>
+<body>
+    <h3><em>Overview</em></h3>
+<hr />
+<dl>
+<dd>Magnetics offser a straightforward solution to many functions of this interface, including electrical isolation, signal balancing, common-mode rejection, impedance matching, and EMC improvement.</dd>
+</dl>
+<h3><em>Features</em></h3>
+<hr />
+<ol>
+<li>
+<p>Electrical Isolation
+    : For human safety, the IEEE specification requires a 10/100/1000BASE-T port to be able to withstand 1,500 VAC at 50 Hz to 60 Hz for 1 minute between ports or from each port to the chassis ground. 
+    =&gt; Transformers can easily and inexpensively meet this isolation requirement and are commonly used for this purpose.</p>
+</li>
+<li>
+<p>Signal Balancing/Common-Mode Rejection
+    : Each 10/100/1000BASE-T network cable consists of four sets of twisted pairs connected in a balanced configuration. Transformers simply and easily provide the balanced connection to each pair of a cable and can also provide a very effective rejection of common-mode signals. The common-mode rejection of a transformer functions in both signal directions of a port. This commonmode rejection attenuates common-mode signals coming both from the cable to the PHY and also from the PHY (and its surrounding system) to the cable. This common-mode attenuation is beneficial for the following reasons:</p>
+</li>
+</ol>
+<h3><em>Mangnetics Types</em></h3>
+<hr />
+<dl>
+<dd>The common elements of all magnetic types are the transformer and the Bob smith termination.</dd>
+</dl>
+<h3><em>Reference</em></h3>
+<hr />
+<ul>
+<li>https://ww1.microchip.com/downloads/en/Appnotes/VPPD-01740.pdf</li>
+</ul>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>물리계층의 속도 구분</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            padding: 24px 32px;
+            box-sizing: border-box;
+        }
+        pre {
+            background: #f4f4f4;
+            padding: 10px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        a {
+            color: #007bff;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        blockquote {
+            border-left: 4px solid #ccc;
+            margin: 0;
+            padding-left: 16px;
+            color: #666;
+        }
+        dd {
+            margin-left: 0;
+        }
+    </style>
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js">
+    </script>
+</head>
+<body>
+    <h3><em>전송속도별 구분</em></h3>
+<hr />
+<ul>
+<li><strong>Ethernet (10BASE-T)</strong> : IEEE 802.3에서 정의된 최초의 Ethernet 표준으로 10 Mbps의 속도를 지원한다.  4가닥의 UTP (Unshielded Twisted Pair) 케이블을 사용하며, 최대 케이블 길이는 100 미터이다. </li>
+<li><strong>Fast Ethernet (100BASE-T)</strong> : IEEE 802.3u에서 정의된 표준으로 100 Mbps의 속도를 지원한다. 역시 4가닥의 UTP 케이블을 사용하며, 최대 케이블 길이는 100 미터이다.</li>
+<li><strong>Gigabit Ethernet (1000BASE-T)</strong> : IEEE 802.3ab에서 정의된 표준으로 1 Gbps의 속도를 제공한다. Cat 5e, Cat 6, 또는 Cat 6a의 8가닥의 UTP 케이블을 사용하며 최대 케이블 길이는 100 미터이다.</li>
+<li><strong>10-Gigabit Ethernet (10GBASE-T)</strong> : IEEE 802.3an에서 정의된 표준으로 10 Gbps의 속도를 제공한다. Cat 6a 또는 Cat 7의 8가닥의  UTP 케이블을 사용하며, 최대 케이블 길이는 100 미터이다.</li>
+</ul>
+<p><strong>※ BASE란?</strong></p>
+<p>baseband의 약자로 baseband란 하나의 회선으로 하나의 디지털 신호를 변조없이 그대로 전송하는 방식을 뜻한다.</p>
+<p><strong>※  BASE-T란?</strong></p>
+<p>BASE- 뒤에 붙는 약자는 신호를 전송하는 매체를 의미하는데 T, TX, FX, SX, LX 등이 올 수 있다. T는 Twisted pair를 의미하며 F는 Fiber optic의 약자이다. SX, LX 도 광케이블을 의미하며 각각 단거리, 장거리용 케이블임을 나타낸다.</p>
+<h3><em>Reference</em></h3>
+<hr />
+<p>https://eteo.tistory.com/775</p>
+</body>
+</html>

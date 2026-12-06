@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Distributed Clock(DC)</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            padding: 24px 32px;
+            box-sizing: border-box;
+        }
+        pre {
+            background: #f4f4f4;
+            padding: 10px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        a {
+            color: #007bff;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        blockquote {
+            border-left: 4px solid #ccc;
+            margin: 0;
+            padding-left: 16px;
+            color: #666;
+        }
+        dd {
+            margin-left: 0;
+        }
+    </style>
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js">
+    </script>
+</head>
+<body>
+    <h3><em>Overview</em></h3>
+<hr />
+<dl>
+<dd>여러 장치가 동시에 동작해야 하는 상황에서, 각 장치가 자체적인 클럭을 가지고 동작하면 시간 차이가 발생하여 동기화 문제가 생길 수 있다.</dd>
+</dl>
+<p>=&gt; 이런 문제를 해결하기 위해 분산 클럭을 사용하여 네트워크 내 모든 장치의 시간을 동기화한다.</p>
+<h3><em>Distributed Clock Sync란?</em></h3>
+<hr />
+<dl>
+<dd>EtherCAT 네트워크에서 각 슬레이브 장치의 클럭을 하나의 참조 클럭(Reference Clock)에 동기화시켜 모든 장치가 동일한 시간 기준으로 동작하도록 하는 메커니즘이다.
+=&gt; 네트워크의 모든 동작이 정확하게 동기화될 수 있게한다.</dd>
+</dl>
+<h3><em>시간 동기화 메커니즘</em></h3>
+<hr />
+<ul>
+<li>
+<p><strong>참조 클럭과 지연 클럭</strong></p>
+<ul>
+<li>참조 클럭(Reference Clock) : 네트워크의 시간 기준을 제공하는 슬레이브 장치의 클럭이다.</li>
+<li>지역 클럭(Local Clock) : 각 슬레이브 장치가 자체적으로 보유한 클럭으로, 참조 클럭에 동기화된다.</li>
+</ul>
+</li>
+<li>
+<p><strong>참조 클럭과 로컬 클럭의 동기화 과정</strong></p>
+<ul>
+<li>
+<p><strong>오프셋 측정 준비</strong>
+    : 마스터가 모든 슬레이브에게 시간 요청 패킷을 전송하여, 슬레이브가 참조 클럭과의 시간 차이를 기록하도록 합니다.</p>
+</li>
+<li>
+<p><strong>시간 응답 전송</strong>
+    : 각 슬레이브는 마스터에게 자신의 로컬 클럭 시간과 함께 응답 패킷을 보냅니다.</p>
+</li>
+<li>
+<p><strong>오프셋 계산</strong>
+    : 마스터가 슬레이브로부터 받은 응답을 바탕으로 참조 클럭과 각 슬레이브의 로컬 클럭 간 오프셋을 계산합니다.</p>
+</li>
+<li>
+<p><strong>보정 명령 전송</strong>
+    : 마스터가 슬레이브들에게 계산된 오프셋에 맞춰 클럭을 조정하라는 보정 명령을 보냅니다.</p>
+</li>
+<li>
+<p><strong>로컬 클럭 보정</strong>
+    : 슬레이브는 보정 명령을 통해 로컬 클럭을 참조 클럭과 동기화합니다. 필요시 시간 이동 또는 속도 조절 방식으로 보정합니다.</p>
+</li>
+<li>
+<p><strong>주기적 동기화 유지</strong>
+    : 마스터는 주기적으로 오프셋을 재측정하고 보정을 반복하여 모든 슬레이브가 지속적으로 동기화된 상태를 유지합니다.</p>
+</li>
+</ul>
+</li>
+</ul>
+<h3><em>지연 보상 메커니즘</em></h3>
+<hr />
+<dl>
+<dd>다수의 슬레이브가 연결된 네트워크에서는 프레임이 각 슬레이브를 순차적으로 통과하면서 누적 지연이 발생한다. 이를 보정하기 위해 이더켓 네트워크는 계층적 지연 계산 방식을 사용하여, 각 슬레이브의 위치에 따른 누적 이송 지연(Propagation)</dd>
+</dl>
+<ul>
+<li>
+<p><strong>네트워크 왕복 지연 측정</strong></p>
+<ul>
+<li>마스터는 단일 프레임을 모든 슬레이브로 전송하여, 프레임이 모든 슬레이브를 순차적으로 통과한 후 돌아오는 시간을 측정
+    =&gt; 이를 통해 네트워크의 전체 왕복 지연을 계산한다.</li>
+</ul>
+</li>
+<li>
+<p><strong>슬레이브별 지연 보정</strong></p>
+<ul>
+<li>마스터는 첫 번째 슬레이브부터 마지막 슬레이브까지의 누적 지연을 고려하여, 각 슬레이브에 대해 개별적으로 지연 보정값을 계산한다.</li>
+<li>첫 번째 슬레이브에서는 기본적인 편도 지연을 적용하지만, 두 번째 슬레이브부터는 첫 번째 슬레이브의 편도 지연에 해당 슬레이브로 인한 추가 지연을 반영하여 계층적으로 편도 지연을 누적해나감.</li>
+</ul>
+</li>
+<li>
+<p><strong>슬레이브의 로컬 클럭 오프셋 보정</strong></p>
+<ul>
+<li>각 슬레이브는 보정된 지연 값을 기반으로 참조 클럭에 맞춰 오프셋을 수정한다.</li>
+</ul>
+</li>
+</ul>
+<h3><em>SYNC 신호의 활용</em></h3>
+<hr />
+<dl>
+<dd>슬레이브 장치는 지역 클럭을 기반으로 SYNC0 및 SYNC1 신호를 생성하여 주기적인 작업을 정확한 시간에 트리거한다.</dd>
+</dl>
+<h3><em>DC Sync의 장점과 이점</em></h3>
+<hr />
+<ul>
+<li>
+<p><strong>정밀한 시간 동기화</strong></p>
+<ul>
+<li>높은 정확도 달성: 슬레이브 간 시간 편차를 100나노초 이하로 유지하여 매우 높은 동기화 정확도를 제공합니다.</li>
+<li>동시성 보장: 모든 장치가 동일한 시간 기준으로 동작하여 복수의 작업을 정확히 동시에 수행할 수 있습니다.</li>
+</ul>
+</li>
+<li>
+<p><strong>실시간 제어 성능 향상</strong></p>
+<ul>
+<li>결정론적 동작: 지연 시간과 지터를 최소화하여 실시간 제어에 필요한 결정론적 성능을 제공합니다.</li>
+<li>주기적 작업의 정확성: 주기적인 작업을 정확한 간격으로 수행하여 시스템의 신뢰성을 높입니다.</li>
+</ul>
+</li>
+<li>
+<p><strong>네트워크 효율성 증대</strong></p>
+<ul>
+<li>낮은 통신 오버헤드: 동기화 정보가 EtherCAT 프로토콜에 통합되어 추가적인 네트워크 부하를 발생시키지 않습니다.</li>
+<li>대용량 데이터 처리: 높은 동기화 정확도와 함께 대용량의 데이터를 효율적으로 처리할 수 있습니다.</li>
+</ul>
+</li>
+</ul>
+<h3><em>구현 시 고려 사항</em></h3>
+<hr />
+<ul>
+<li>
+<p><strong>네트워크 설계</strong></p>
+<ul>
+<li>참조 클럭 선택: 안정적인 클럭을 가진 슬레이브를 참조 클럭으로 선택하여 최적의 동기화를 달성합니다.</li>
+<li>토폴로지 고려: 네트워크 구조에 따라 전파 지연이 달라질 수 있으므로 설계 시 이를 반영해야 합니다.</li>
+</ul>
+</li>
+<li>
+<p><strong>환경적 요인 대응</strong></p>
+<ul>
+<li>온도 변화 관리: 온도 변화는 클럭의 안정성에 영향을 미칠 수 있으므로 온도 보상 발진기를 사용하거나 환경 제어를 통해 보완합니다.</li>
+<li>전자기 간섭(EMI) 대응: 적절한 차폐 및 접지 설계를 통해 신호 무결성을 보호합니다.</li>
+</ul>
+</li>
+<li>
+<p><strong>구성 및 진단</strong></p>
+<ul>
+<li>마스터 소프트웨어 지원: DC 구성을 지원하고 동기화 상태를 모니터링할 수 있는 마스터 소프트웨어를 사용합니다.</li>
+<li>진단 기능 활용: 클럭 드리프트, 동기화 품질, 지터 등을 모니터링하여 시스템의 안정성을 유지합니다.</li>
+</ul>
+</li>
+</ul>
+<h3><em>Reference</em></h3>
+<hr />
+</body>
+</html>

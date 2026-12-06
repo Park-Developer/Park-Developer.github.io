@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SyncManager</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            padding: 24px 32px;
+            box-sizing: border-box;
+        }
+        pre {
+            background: #f4f4f4;
+            padding: 10px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        a {
+            color: #007bff;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        blockquote {
+            border-left: 4px solid #ccc;
+            margin: 0;
+            padding-left: 16px;
+            color: #666;
+        }
+        dd {
+            margin-left: 0;
+        }
+    </style>
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js">
+    </script>
+</head>
+<body>
+    <h3><em>Overview</em></h3>
+<hr />
+<dl>
+<dd>SyncManager는 <u>EtherCAT 슬레이브 디바이스 내에서 프로세스 데이터와 메일박스 데이터의 안전하고 일관된 교환을 관리하는 하드웨어 모듈.</u></dd>
+</dl>
+<p>EtherCAT의 특성상 슬레이브들은 독립적인 장치로서, 마스터와 슬레이브 간의 데이터 교환 시 데이터 무결성을 유지하고 효율적인 통신을 위해 메모리 영역의 접근 제어가 필요하다.
+=&gt; SyncManager는 이러한 역할을 수행하며, 데이터의 입출력 제어와 데이터 일관성 보장을 담당한다.</p>
+<h3><em>SyncManager의 역할</em></h3>
+<hr />
+<dl>
+<dd>EtherCAT Slave Controller(ESC)가 데이터 송수신 시 사용자 데이터 메모리 영역을 읽고 쓰기 위해 사용하는 메커니즘이다.</dd>
+</dl>
+<ul>
+<li>
+<p>데이터 메모리 관리</p>
+<ul>
+<li>ESC의 메모리 영역 중 사용자 데이터 영역을 동기적으로 접근하기 위해 사용</li>
+<li>ESC의 기본 레지스터와는 독립적으로 동작하며, 기본 레지스터 접근 시에는 SyncManager가 필요하지 않음</li>
+</ul>
+</li>
+<li>
+<p>주소 관리</p>
+<ul>
+<li>ESC는 EtherCAT 프레임 내 ADO(Application Data Offset)값이 SyncManager가 관리하는 메모리 주소 영역에 포함되는지 확인</li>
+<li>포함될 경우 SyncManager 정보를 참조하여 데이터를 송수신함.</li>
+</ul>
+</li>
+<li>
+<p>데이터 버퍼 관리 및 접근 제어</p>
+<ul>
+<li>마스터와 슬레이브 어플리케이션이 동일한 메모리 영역에 동시에 접근하여 발생할 수 있는 데이터 충돌을 방지한다.
+    =&gt; 이를 위해 Producer-Consumer 모델을 사용하여 데이터의 읽기/쓰기 타이밍을 제어한다.</li>
+</ul>
+</li>
+<li>
+<p>데이터 일관성 보장</p>
+<ul>
+<li>데이터 전송 중에 발생할 수 있는 부분적 업데이트나 불완전한 데이터 교환을 방지하여, 항상 안전하고 일관된 데이터 세트를 제공</li>
+<li>데이터 교환 시점을 동기화하기 위해 이벤트 제어 방식(Event-driven control)을 사용한다.
+    =&gt; 이를 통해 마스터는 슬레이브가 데이터 준비를 완료했을대만 데이터를 읽을 수 있다.</li>
+</ul>
+</li>
+<li>
+<p>전송 채널 설정</p>
+<ul>
+<li>다중 채널 지원 : 여러 개의 채널을 통해 다양한 유형의 데이터를 분리하여 전송한다. 일반적으로 SyncManager 0~3번이 사용되며, 각각 메일박스 입력/출력 및 프로세스 데이터 입력/출력에 할당된다.</li>
+<li>메일박스 통신 지원 : 비주기적이고 관리적인 데이터(설정 파라미터, 진단 정보)를 전송하기 위한 메일박스 통신을 지원한다.
+    =&gt; 이는 CoE(CAN over EtherCAT)와 FoE(File over Ethernet)등과 같은 상위 프로토콜의 데이터 교환에 사용된다.</li>
+</ul>
+</li>
+</ul>
+<h3><em>Reference</em></h3>
+<hr />
+<p>https://aprofl.pages.dev/ethercat/%EB%8F%99%EC%9E%91-%EC%9B%90%EB%A6%AC/syncmanager/</p>
+</body>
+</html>

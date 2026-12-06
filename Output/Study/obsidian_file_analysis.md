@@ -4,13 +4,13 @@
 
 | 번호 | 파일 이름 | 마지막 수정일자 | 파일 위치 |
 | :---: | :--- | :--- | :--- |
-| 1 | HW 개발/Interface/EtherCAT/On the Fly | 2026-12-06 16:24 | `c:\WH_Project\Github_IO\obsidian\HW 개발\Interface\EtherCAT\On the Fly.html` |
-| 2 | Tech/Obsidian/Template/Study Template | 2026-12-06 16:16 | `c:\WH_Project\Github_IO\obsidian\Tech\Obsidian\Template\Study Template.html` |
-| 3 | HW 개발/Interface/EtherCAT/Shift Register 방식 | 2026-12-06 15:43 | `c:\WH_Project\Github_IO\obsidian\HW 개발\Interface\EtherCAT\Shift Register 방식.html` |
-| 4 | Tech/Obsidian/Template/Template | 2026-12-06 11:20 | `c:\WH_Project\Github_IO\obsidian\Tech\Obsidian\Template\Template.html` |
-| 5 | HW 개발/Interface/EtherCAT/EtherCAT Overview | 2026-12-06 11:18 | `c:\WH_Project\Github_IO\obsidian\HW 개발\Interface\EtherCAT\EtherCAT Overview.html` |
-| 6 | HW 개발/Interface/EtherCAT/FMMU(Fieldbus Memory Management Unit) | 2026-12-06 09:44 | `c:\WH_Project\Github_IO\obsidian\HW 개발\Interface\EtherCAT\FMMU(Fieldbus Memory Management Unit).html` |
-| 7 | HW 개발/Interface/EtherCAT/EtherCAT | 2026-12-06 09:38 | `c:\WH_Project\Github_IO\obsidian\HW 개발\Interface\EtherCAT\EtherCAT.html` |
-| 8 | HW 개발/Embedded/Memory/DPRAM(Dual Port RAM) | 2026-12-06 09:30 | `c:\WH_Project\Github_IO\obsidian\HW 개발\Embedded\Memory\DPRAM(Dual Port RAM).html` |
-| 9 | HW 개발/Embedded/Memory/Memory | 2026-12-06 09:23 | `c:\WH_Project\Github_IO\obsidian\HW 개발\Embedded\Memory\Memory.html` |
-| 10 | HW 개발/Circuit/X cap & Y cap | 2026-11-26 00:57 | `c:\WH_Project\Github_IO\obsidian\HW 개발\Circuit\X cap & Y cap.html` |
+| 1 | HW 개발/Interface/EtherCAT/SyncManager | 2026-12-07 01:23 | `c:\WH_Project\Github_IO\obsidian\HW 개발\Interface\EtherCAT\SyncManager.html` |
+| 2 | HW 개발/Circuit/Transformer | 2026-12-07 01:04 | `c:\WH_Project\Github_IO\obsidian\HW 개발\Circuit\Transformer.html` |
+| 3 | HW 개발/Interface/Ethernet/Magnetics | 2026-12-07 00:58 | `c:\WH_Project\Github_IO\obsidian\HW 개발\Interface\Ethernet\Magnetics.html` |
+| 4 | HW 개발/Interface/Ethernet/물리계층의 속도 구분 | 2026-12-07 00:24 | `c:\WH_Project\Github_IO\obsidian\HW 개발\Interface\Ethernet\물리계층의 속도 구분.html` |
+| 5 | HW 개발/Interface/Ethernet/PHY | 2026-12-07 00:13 | `c:\WH_Project\Github_IO\obsidian\HW 개발\Interface\Ethernet\PHY.html` |
+| 6 | HW 개발/Interface/Ethernet/Ethernet 시스템 구성 | 2026-12-06 23:56 | `c:\WH_Project\Github_IO\obsidian\HW 개발\Interface\Ethernet\Ethernet 시스템 구성.html` |
+| 7 | HW 개발/Interface/Ethernet/이더넷 케이블 | 2026-12-06 23:49 | `c:\WH_Project\Github_IO\obsidian\HW 개발\Interface\Ethernet\이더넷 케이블.html` |
+| 8 | HW 개발/Interface/Ethernet/Ethernet 기본 회로 구성 | 2026-12-06 21:15 | `c:\WH_Project\Github_IO\obsidian\HW 개발\Interface\Ethernet\Ethernet 기본 회로 구성.html` |
+| 9 | HW 개발/Interface/Ethernet/Ethernet | 2026-12-06 20:55 | `c:\WH_Project\Github_IO\obsidian\HW 개발\Interface\Ethernet\Ethernet.html` |
+| 10 | HW 개발/EMC/공통모드 노이즈 VS 차동모드 노이즈 | 2026-12-06 20:11 | `c:\WH_Project\Github_IO\obsidian\HW 개발\EMC\공통모드 노이즈 VS 차동모드 노이즈.html` |

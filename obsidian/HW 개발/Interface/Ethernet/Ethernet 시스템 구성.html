@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ethernet 시스템 구성</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            padding: 24px 32px;
+            box-sizing: border-box;
+        }
+        pre {
+            background: #f4f4f4;
+            padding: 10px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        a {
+            color: #007bff;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        blockquote {
+            border-left: 4px solid #ccc;
+            margin: 0;
+            padding-left: 16px;
+            color: #666;
+        }
+        dd {
+            margin-left: 0;
+        }
+    </style>
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js">
+    </script>
+</head>
+<body>
+    <h3><em>Ethernet System</em></h3>
+<hr />
+<p><img alt="" src="Pasted%20image%2020261206211554.png" /></p>
+<p><img alt="" src="Pasted%20image%2020261206234128.png" /></p>
+<h3><em>Glossary</em></h3>
+<hr />
+<ul>
+<li>
+<p><strong>MDI(Medium Dependent Interface) :</strong> Interface to the physical wire. The nomenclature of the MDI follows a standardized scheme that contains information about the transmission rate, the transmission medium and the physical structure of the network.
+    <img alt="" src="Pasted%20image%2020261206235613.png" /></p>
+</li>
+<li>
+<p><strong>MII(Medium Independent Interface) :</strong> PHY와 MAC을 연결하는 병렬 인터페이스이며, 지원 여부는 속도와 소자에 따라 달라진다.</p>
+</li>
+<li><strong>PHY(Physical Interface Transceiver)</strong> : 물리 계층에 위치하며, MAC은데이터 링크 계층에 위치한다. 케이블 신호를 송신하고 수신 신호를 복원한다.</li>
+</ul>
+<h3><em>Reference</em></h3>
+<hr />
+<ul>
+<li>https://www.ti.com/lit/ta/sszt321/sszt321.pdf?ts=1796559048864&amp;ref_url=https%253A%252F%252Fjlcpcb.com%252F</li>
+<li>https://pak-j.tistory.com/26</li>
+<li>https://automotiveethernet.blog/interfaces/</li>
+</ul>
+</body>
+</html>

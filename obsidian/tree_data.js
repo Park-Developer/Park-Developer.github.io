@@ -327,6 +327,11 @@ window.OBSIDIAN_TREE_DATA = [
             "path": "HW 개발/Circuit/PMIC(Power Management Integrated Circuit).html"
           },
           {
+            "name": "Transformer",
+            "type": "file",
+            "path": "HW 개발/Circuit/Transformer.html"
+          },
+          {
             "name": "TVS",
             "type": "file",
             "path": "HW 개발/Circuit/TVS.html"
@@ -885,6 +890,23 @@ window.OBSIDIAN_TREE_DATA = [
         ]
       },
       {
+        "name": "EMC",
+        "type": "directory",
+        "path": "HW 개발/EMC",
+        "children": [
+          {
+            "name": "공통모드 노이즈 VS 차동모드 노이즈",
+            "type": "file",
+            "path": "HW 개발/EMC/공통모드 노이즈 VS 차동모드 노이즈.html"
+          },
+          {
+            "name": "EMC",
+            "type": "file",
+            "path": "HW 개발/EMC/EMC.html"
+          }
+        ]
+      },
+      {
         "name": "Interface",
         "type": "directory",
         "path": "HW 개발/Interface",
@@ -932,9 +954,19 @@ window.OBSIDIAN_TREE_DATA = [
             "path": "HW 개발/Interface/EtherCAT",
             "children": [
               {
+                "name": "Distributed Clock(DC)",
+                "type": "file",
+                "path": "HW 개발/Interface/EtherCAT/Distributed Clock(DC).html"
+              },
+              {
                 "name": "EtherCAT Overview",
                 "type": "file",
                 "path": "HW 개발/Interface/EtherCAT/EtherCAT Overview.html"
+              },
+              {
+                "name": "EtherCAT Slave Controller(ESC)",
+                "type": "file",
+                "path": "HW 개발/Interface/EtherCAT/EtherCAT Slave Controller(ESC).html"
               },
               {
                 "name": "EtherCAT",
@@ -955,6 +987,53 @@ window.OBSIDIAN_TREE_DATA = [
                 "name": "Shift Register 방식",
                 "type": "file",
                 "path": "HW 개발/Interface/EtherCAT/Shift Register 방식.html"
+              },
+              {
+                "name": "SyncManager",
+                "type": "file",
+                "path": "HW 개발/Interface/EtherCAT/SyncManager.html"
+              }
+            ]
+          },
+          {
+            "name": "Ethernet",
+            "type": "directory",
+            "path": "HW 개발/Interface/Ethernet",
+            "children": [
+              {
+                "name": "물리계층의 속도 구분",
+                "type": "file",
+                "path": "HW 개발/Interface/Ethernet/물리계층의 속도 구분.html"
+              },
+              {
+                "name": "이더넷 케이블",
+                "type": "file",
+                "path": "HW 개발/Interface/Ethernet/이더넷 케이블.html"
+              },
+              {
+                "name": "Ethernet 기본 회로 구성",
+                "type": "file",
+                "path": "HW 개발/Interface/Ethernet/Ethernet 기본 회로 구성.html"
+              },
+              {
+                "name": "Ethernet 시스템 구성",
+                "type": "file",
+                "path": "HW 개발/Interface/Ethernet/Ethernet 시스템 구성.html"
+              },
+              {
+                "name": "Ethernet",
+                "type": "file",
+                "path": "HW 개발/Interface/Ethernet/Ethernet.html"
+              },
+              {
+                "name": "Magnetics",
+                "type": "file",
+                "path": "HW 개발/Interface/Ethernet/Magnetics.html"
+              },
+              {
+                "name": "PHY",
+                "type": "file",
+                "path": "HW 개발/Interface/Ethernet/PHY.html"
               }
             ]
           },
